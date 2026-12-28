@@ -3,58 +3,57 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-<meta name="theme-color" content="#090D16"/>
+<meta name="theme-color" content="#050811"/>
 <title>ECE Hub – JNGP Ramanthapur</title>
 
 <!-- Web App Manifest for Direct Home Screen Installation -->
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22ECE%20Time%20Tracker%22%2C%22short_name%22%3A%22ECE%20Hub%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090D16%22%2C%22theme_color%22%3A%22%23090D16%22%7D"/>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22ECE%20Time%20Tracker%22%2C%22short_name%22%3A%22ECE%20Hub%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23050811%22%2C%22theme_color%22%3A%22%23050811%22%7D"/>
 
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet"/>
 
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+  
   :root {
-    --bg: #090D16;
-    --surface: #111827;
-    --surface-2: #1E293B;
-    --border: rgba(255, 255, 255, 0.08);
-    --primary: #38BDF8;
-    --indigo: #6366F1;
+    --bg: #050811;
+    --card: rgba(15, 23, 42, 0.75);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --cyan: #06B6D4;
+    --violet: #8B5CF6;
+    --pink: #EC4899;
     --emerald: #10B981;
     --amber: #F59E0B;
     --rose: #F43F5E;
-    --text: #F8FAFC;
-    --muted: #94A3B8;
+    --text-primary: #F8FAFC;
+    --text-muted: #94A3B8;
   }
 
-  html, body {
-    height: 100%;
-    width: 100%;
-    background-color: var(--bg);
-    color: var(--text);
-    display: flex;
+  html, body { 
+    height: 100%; 
+    width: 100%; 
+    background: var(--bg); 
+    color: var(--text-primary); 
+    display: flex; 
     justify-content: center;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.16) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.14) 0px, transparent 50%);
+    background-attachment: fixed;
   }
 
   .mono { font-family: 'JetBrains Mono', monospace; }
 
-  #app {
-    width: 100%;
-    max-width: 480px;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
+  #app { 
+    width: 100%; 
+    max-width: 480px; 
+    height: 100vh; 
+    height: 100dvh; 
+    display: flex; 
+    flex-direction: column; 
+    position: relative; 
+    overflow: hidden;
+    border-left: 1px solid var(--card-border);
+    border-right: 1px solid var(--card-border);
   }
 
   /* Toast Notification */
@@ -63,15 +62,15 @@
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(100px);
-    background: var(--emerald);
-    color: #022C22;
-    font-weight: 700;
+    background: rgba(16, 185, 129, 0.95);
+    color: #032018;
+    font-weight: 800;
     font-size: 12px;
     padding: 12px 20px;
     border-radius: 999px;
-    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
     z-index: 9999;
-    transition: transform 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     white-space: nowrap;
   }
   #toast.show { transform: translateX(-50%) translateY(0); }
@@ -82,447 +81,607 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex: 1;
+    height: 100%;
     padding: 24px;
   }
 
-  .login-card {
+  .login-box {
     width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
     padding: 32px 24px;
     text-align: center;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
   }
 
-  .brand-badge {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 14px;
-    background: linear-gradient(135deg, var(--primary), var(--indigo));
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    color: #FFF;
-    font-size: 18px;
-  }
-
-  .modern-input {
-    width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    color: var(--text);
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .modern-input:focus { border-color: var(--primary); }
-
-  .primary-btn {
-    background: linear-gradient(135deg, var(--primary), var(--indigo));
+  .gradient-btn {
+    background: linear-gradient(135deg, #06B6D4 0%, #8B5CF6 50%, #EC4899 100%);
     border: none;
     color: #FFF;
-    font-weight: 700;
+    font-weight: 800;
     border-radius: 14px;
     padding: 14px 20px;
     cursor: pointer;
+    text-align: center;
     width: 100%;
     font-size: 14px;
-    transition: opacity 0.2s;
+    box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.5);
+    transition: transform 0.2s ease;
   }
-  .primary-btn:active { opacity: 0.85; }
+  .gradient-btn:active { transform: scale(0.98); }
 
-  /* Main Dashboard */
+  /* Main Container */
   #mainApp {
     display: none;
     flex-direction: column;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
     padding: 16px;
     gap: 14px;
-    padding-bottom: 36px;
+    scroll-behavior: smooth;
   }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+  /* Header Card */
+  .header-card {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 16px;
-  }
-
-  /* Header */
-  .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
-  .user-title {
+  .highlight-name {
     font-size: 16px;
-    font-weight: 800;
-    color: var(--text);
-    margin-top: 2px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #38BDF8, #818CF8, #EC4899);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nameShift 4s linear infinite;
+    display: inline-block;
   }
 
-  /* Live API Attendance Card */
-  .api-card {
-    background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(17, 24, 39, 1) 100%);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+  @keyframes nameShift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Live Attendance Hero Button Card */
+  .attendance-hero-bar {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.18) 0%, rgba(16, 185, 129, 0.18) 100%);
+    border: 1.5px solid rgba(6, 182, 212, 0.5);
     border-radius: 20px;
     padding: 16px;
-  }
-
-  .pin-search-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .action-btn {
-    background: var(--primary);
-    color: #090D16;
-    font-weight: 800;
-    font-size: 13px;
-    border: none;
-    border-radius: 12px;
-    padding: 0 16px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 14px;
-  }
-
-  .stat-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 8px;
-    text-align: center;
-  }
-
-  .stat-val {
-    font-size: 18px;
-    font-weight: 800;
-  }
-
-  .stat-lbl {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 3px;
-    font-weight: 600;
-  }
-
-  .details-list {
-    margin-top: 12px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 12px;
-    max-height: 180px;
-    overflow-y: auto;
-  }
-
-  .detail-row {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    align-items: center;
+    box-shadow: 0 8px 24px -6px rgba(6, 182, 212, 0.25);
+  }
+
+  .live-check-btn {
+    background: linear-gradient(135deg, #10B981, #06B6D4);
+    color: #032018;
+    font-weight: 900;
     font-size: 12px;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
   }
-  .detail-row:last-child { border-bottom: none; }
+  .live-check-btn:active { transform: scale(0.96); }
 
-  /* Timetable Section */
-  .spotlight-box {
-    background: rgba(99, 102, 241, 0.12);
-    border: 1px solid rgba(99, 102, 241, 0.35);
+  /* Install Banner */
+  #installBanner {
+    display: none;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+    border: 1px solid var(--violet);
     border-radius: 16px;
-    padding: 14px;
-    margin: 12px 0;
+    padding: 12px 16px;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  .spotlight-box.idle {
-    background: var(--bg);
-    border-color: var(--border);
+  /* Schedule Section */
+  .schedule-wrapper {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 18px;
   }
 
-  .live-badge {
-    background: var(--emerald);
-    color: #022C22;
+  .spotlight-card {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(236, 72, 153, 0.2) 100%);
+    border: 2px solid #8B5CF6;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+  }
+
+  .spotlight-card.idle {
+    background: rgba(11, 15, 25, 0.6);
+    border: 1px solid var(--card-border);
+    box-shadow: none;
+  }
+
+  .live-pill {
+    background: linear-gradient(90deg, #10B981, #06B6D4);
+    color: #032018;
     font-size: 10px;
-    font-weight: 800;
-    padding: 3px 9px;
+    font-weight: 900;
+    padding: 4px 10px;
     border-radius: 999px;
+    letter-spacing: 0.5px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
   }
 
-  .progress-track {
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #032018;
+    animation: livePulse 1.2s infinite ease-in-out;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.7); }
+  }
+
+  .period-progress-bg {
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     overflow: hidden;
     margin-top: 10px;
   }
 
-  .progress-bar {
+  .period-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--emerald), var(--primary));
+    background: linear-gradient(90deg, #10B981, #06B6D4, #EC4899);
     border-radius: 999px;
+    transition: width 1s linear;
   }
 
-  .day-tabs {
+  .day-carousel {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     overflow-x: auto;
-    padding-bottom: 4px;
-    margin-bottom: 12px;
+    padding-bottom: 6px;
     scrollbar-width: none;
   }
-  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-carousel::-webkit-scrollbar { display: none; }
 
-  .day-btn {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 14px;
+  .day-pill {
+    background: rgba(11, 15, 25, 0.8);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 8px 16px;
     font-size: 11px;
     font-weight: 700;
-    color: var(--muted);
+    color: var(--text-muted);
     cursor: pointer;
     flex-shrink: 0;
+    transition: all 0.2s ease;
   }
 
-  .day-btn.active {
-    background: var(--primary);
-    color: #090D16;
-    border-color: var(--primary);
+  .day-pill.active {
+    background: linear-gradient(135deg, #06B6D4, #8B5CF6);
+    border-color: transparent;
+    color: #FFF;
+    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
   }
 
-  .period-row {
-    background: var(--bg);
-    border: 1px solid var(--border);
+  .period-item {
+    background: rgba(11, 15, 25, 0.7);
+    border: 1px solid var(--card-border);
     border-radius: 14px;
     padding: 12px 14px;
     margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-left: 4px solid var(--indigo);
-  }
-  .period-row.lab { border-left-color: var(--primary); }
-  .period-row.lunch { border-left-color: var(--amber); }
-  .period-row.active {
-    border-color: var(--emerald);
-    border-left-width: 5px;
-    background: rgba(16, 185, 129, 0.06);
+    position: relative;
+    overflow: hidden;
   }
 
-  /* Tasks Section */
+  .period-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--violet);
+    opacity: 0.7;
+  }
+
+  .period-item.lab-period::before { background: var(--cyan); }
+  .period-item.lunch-period::before { background: var(--amber); }
+
+  .period-item.active-item {
+    border: 1px solid var(--cyan);
+    background: rgba(6, 182, 212, 0.12);
+  }
+  .period-item.active-item::before { background: var(--emerald); width: 6px; }
+
+  /* Tasks Board with In-App Input */
+  .work-board-card {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(236, 72, 153, 0.14) 100%);
+    border: 1.5px solid rgba(245, 158, 11, 0.5);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+  }
+
+  .quick-task-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .task-input {
+    flex: 1;
+    background: rgba(11, 15, 25, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #FFF;
+    font-size: 12px;
+    outline: none;
+  }
+
+  .task-add-btn {
+    background: var(--amber);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .task-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .tag-record { background: rgba(245, 158, 11, 0.2); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .tag-done { text-decoration: line-through; opacity: 0.5; }
+
   .task-item {
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
-    padding: 11px 14px;
+    padding: 12px 14px;
     margin-top: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
-  /* Contact Footer */
-  .contact-grid {
+  .del-btn {
+    background: rgba(244, 63, 94, 0.2);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: #F43F5E;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  /* Classmate PIN Finder Directory */
+  .directory-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .search-box {
+    width: 100%;
+    background: rgba(11, 15, 25, 0.8);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: #FFF;
+    font-size: 12px;
+    outline: none;
+    margin-top: 10px;
+  }
+
+  .student-pill-list {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-top: 10px;
     display: flex;
-    gap: 8px;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .student-row {
+    background: rgba(11, 15, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  /* Host & Contact Card */
+  .footer-contact-card {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(7, 11, 19, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .contact-links-grid {
+    display: flex;
+    gap: 10px;
     margin-top: 14px;
   }
 
-  .social-btn {
+  .contact-btn {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 11px;
+    padding: 12px;
     border-radius: 12px;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 12px;
     color: #FFF;
+    transition: transform 0.2s ease;
   }
-  .bg-wa { background: #16A34A; }
-  .bg-ig { background: linear-gradient(135deg, #E1306C, #833AB4); }
-  .bg-call { background: #0284C7; }
+  .contact-btn:active { transform: scale(0.96); }
+
+  .btn-wa { background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3); }
+  .btn-ig { background: linear-gradient(135deg, #E1306C, #C13584, #833AB4); box-shadow: 0 4px 14px rgba(225, 48, 108, 0.3); }
+  .btn-call { background: linear-gradient(135deg, #06B6D4, #3B82F6); box-shadow: 0 4px 14px rgba(6, 182, 212, 0.3); }
 </style>
 </head>
 <body>
 
 <div id="app">
-  <div id="toast" class="mono">📋 Copied!</div>
+  <!-- Toast Notification -->
+  <div id="toast" class="mono">📋 PIN Copied!</div>
 
-  <!-- Login Screen (Works with ANY PIN) -->
+  <!-- Login Screen -->
   <div id="loginScreen">
-    <div class="login-card">
-      <div class="brand-badge">ECE</div>
-      <div class="mono" style="font-size: 11px; color: var(--primary); font-weight: 700;">002 · JNGP RAMANTHAPUR</div>
-      <h2 style="font-size: 22px; font-weight: 800; margin: 6px 0 4px;">ECE Work & Time Hub</h2>
-      <div class="mono" style="font-size: 11px; color: var(--muted); margin-bottom: 22px;">DESIGNED BY SREEJITH REDDY</div>
-
-      <input 
-        type="text" 
-        id="pinInput" 
-        placeholder="Enter ANY PIN (e.g. 26002-EC-051 or 051)" 
-        class="modern-input mono" 
-        style="text-align: center; text-transform: uppercase; margin-bottom: 12px;" 
-        onkeypress="if(event.key==='Enter') handleLogin()" 
-      />
-      <div id="loginError" style="color: var(--rose); font-size: 12px; margin-bottom: 12px; display: none;"></div>
-      <button onclick="handleLogin()" class="primary-btn">Continue to Dashboard →</button>
+    <div class="login-box">
+      <div style="width: 58px; height: 58px; margin: 0 auto 14px; background: linear-gradient(135deg, #06B6D4, #8B5CF6); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #FFF; font-size: 18px; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35);">ECE</div>
+      <div class="mono" style="font-size: 11px; color: var(--cyan); font-weight: 700; letter-spacing: 1px;">002 · JNGP RAMANTHAPUR</div>
+      <h2 style="font-size: 22px; font-weight: 900; margin: 6px 0 4px;">ECE Work & Time Hub</h2>
+      <div class="mono" style="font-size: 11px; color: var(--pink); font-weight: 800; margin-bottom: 20px;">DESIGNED BY SREEJITH REDDY</div>
+      
+      <input type="text" id="pinInput" placeholder="Enter PIN (e.g. 051 or 26002-EC-051)" class="mono" style="width: 100%; background: #0B1120; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px; color: #FFF; text-align: center; margin-bottom: 12px; outline: none; font-size: 14px;" onkeypress="if(event.key==='Enter') handleLogin()" />
+      <div id="loginError" style="color: #F43F5E; font-size: 12px; margin-bottom: 12px; display: none;"></div>
+      <button onclick="handleLogin()" class="gradient-btn">Access Dashboard →</button>
     </div>
   </div>
 
-  <!-- Main Mobile Dashboard -->
+  <!-- Single Screen Dashboard -->
   <div id="mainApp">
-    <!-- Top Header -->
-    <div class="card top-bar">
+    <!-- Header Card -->
+    <div class="header-card">
       <div>
-        <div class="mono" style="font-size: 10px; color: var(--primary); font-weight: 700;">002 · JNGPT RAMANTHAPUR</div>
-        <div id="userName" class="user-title">Student</div>
-        <div class="mono" style="font-size: 11px; color: var(--muted); margin-top: 2px;">
-          <span id="userPin" onclick="copyText(this.innerText)" style="cursor: pointer; text-decoration: underline;">PIN</span> · 
-          <span onclick="handleLogout()" style="color: var(--rose); cursor: pointer; font-weight: 700;">Change PIN</span>
+        <div class="mono" style="font-size: 10px; color: var(--cyan); font-weight: 800;">002 · JNGP RAMANTHAPUR</div>
+        <div id="userName" class="highlight-name" style="margin-top: 2px;">Student</div>
+        <div class="mono" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+          <span id="userPin" onclick="copyPinToast(this.innerText)" style="cursor: pointer; text-decoration: underline;">26002-EC-051</span> · <span onclick="handleLogout()" style="color: #F43F5E; cursor: pointer; font-weight: 700;">Logout</span>
         </div>
       </div>
       <div style="text-align: right;">
-        <div id="clock" class="mono" style="font-size: 13px; font-weight: 700; color: var(--emerald);">00:00:00 AM</div>
-        <div id="date" class="mono" style="font-size: 10px; color: var(--muted); margin-top: 2px;">Today</div>
+        <div id="clock" class="mono" style="font-size: 13px; font-weight: 800; color: var(--emerald);">00:00:00 AM</div>
+        <div id="date" class="mono" style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Today</div>
       </div>
     </div>
 
-    <!-- 1. UNIVERSAL LIVE API ATTENDANCE EXTRACTOR (ANY PIN) -->
-    <div class="api-card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div>
-          <div class="mono" style="font-size: 10px; font-weight: 700; color: var(--primary);">LIVE API ATTENDANCE EXTRACTOR</div>
-          <div style="font-size: 16px; font-weight: 800; margin-top: 2px;">Check Any Student PIN</div>
-        </div>
-        <span id="apiStatusPill" class="mono" style="font-size: 10px; padding: 4px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: var(--primary); font-weight: 700;">API Ready</span>
+    <!-- 1. TOP LIVE ATTENDANCE LAUNCHER -->
+    <div class="attendance-hero-bar">
+      <div>
+        <div class="mono" style="font-size: 10px; font-weight: 800; color: var(--cyan);">SBTET CONNECT PORTAL</div>
+        <div style="font-size: 15px; font-weight: 900; color: #FFF; margin-top: 2px;">Live Attendance Report</div>
+        <div class="mono" style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Auto-copies your PIN on tap</div>
       </div>
-
-      <!-- Enter ANY PIN from ANY branch/college -->
-      <div class="pin-search-row">
-        <input 
-          type="text" 
-          id="anyPinInput" 
-          class="modern-input mono" 
-          style="padding: 11px 14px; font-size: 13px; text-transform: uppercase;" 
-          placeholder="Enter any PIN (e.g. 26002-EC-051)"
-          onkeypress="if(event.key==='Enter') fetchAttendanceByPin()"
-        />
-        <button onclick="fetchAttendanceByPin()" class="action-btn">Extract</button>
-      </div>
-
-      <!-- Dynamic API Output Area -->
-      <div id="apiResultContainer" style="margin-top: 12px;"></div>
+      <a href="https://sbtetconnect.app/attendance?hl=en-IN" target="_blank" onclick="copyUserPinAuto()" class="live-check-btn">
+        ⚡ Check Live ↗
+      </a>
     </div>
 
-    <!-- 2. DECE (C-26) 1ST YEAR TIMETABLE (10:00 AM - 4:30 PM) -->
-    <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
+    <!-- PWA Install Banner -->
+    <div id="installBanner">
+      <div>
+        <div style="font-size: 13px; font-weight: 800; color: #FFF;">📲 Install ECE Hub App</div>
+        <div class="mono" style="font-size: 10px; color: var(--text-muted);">Add to home screen for instant access</div>
+      </div>
+      <button onclick="installPWA()" style="background: var(--violet); border: none; color: #FFF; font-weight: 800; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 12px;">Install</button>
+    </div>
+
+    <!-- 2. CLASS TIMETABLE & LIVE PROGRESS -->
+    <div class="schedule-wrapper">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
         <div>
-          <div class="mono" style="font-size: 10px; color: var(--primary); font-weight: 700;">ACADEMIC SCHEDULE</div>
-          <div style="font-size: 16px; font-weight: 800;">DECE (C-26) 1st Year</div>
+          <div class="mono" style="font-size: 10px; color: var(--cyan); font-weight: 800; letter-spacing: 0.5px;">ACADEMIC TIMETABLE</div>
+          <div style="font-size: 16px; font-weight: 900; color: #FFF;">ECE 1st Year Schedule</div>
         </div>
-        <span class="mono" style="font-size: 10px; background: var(--surface-2); color: var(--muted); padding: 4px 8px; border-radius: 6px; font-weight: 700;">2026-27 ODD</span>
+        <span class="mono" style="font-size: 10px; background: rgba(139, 92, 246, 0.2); color: var(--violet); padding: 4px 8px; border-radius: 6px; font-weight: 800;">C-26 SYLLABUS</span>
       </div>
 
+      <!-- Ongoing Class Hero with Live Progress -->
       <div id="spotlightContainer"></div>
-      <div id="daySelector" class="day-tabs"></div>
+
+      <!-- Day Carousel -->
+      <div style="margin-bottom: 12px;">
+        <div id="daySelector" class="day-carousel"></div>
+      </div>
+
+      <!-- Schedule List -->
       <div id="scheduleContainer"></div>
     </div>
 
-    <!-- 3. LAB RECORDS & HOMEWORK TRACKER -->
-    <div class="card">
+    <!-- 3. UPGRADED WORK & LAB RECORD BOARD -->
+    <div class="work-board-card">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <div>
-          <div class="mono" style="font-size: 10px; color: var(--amber); font-weight: 700;">WORK TRACKER</div>
-          <div style="font-size: 16px; font-weight: 800;">Lab Records & Notes</div>
+          <span class="live-pill" style="background: #F59E0B; color: #000; font-size: 9px;">🚨 PENDING WORK</span>
+          <div style="font-size: 16px; font-weight: 900; color: #FFF; margin-top: 6px;">Lab Records & Assignments</div>
         </div>
-        <span id="taskCountBadge" class="mono" style="font-size: 11px; color: var(--amber); font-weight: 700;">0 Pending</span>
+        <span id="taskCountBadge" class="mono" style="font-size: 11px; color: var(--amber); font-weight: 800;">0 Pending</span>
       </div>
 
-      <div class="pin-search-row">
-        <input 
-          type="text" 
-          id="newTaskTitle" 
-          class="modern-input" 
-          style="padding: 10px 14px; font-size: 13px;" 
-          placeholder="Add lab record or assignment..." 
-          onkeypress="if(event.key==='Enter') addQuickTask()" 
-        />
-        <button onclick="addQuickTask()" class="action-btn" style="background: var(--amber);">+ Add</button>
+      <!-- In-App Quick Task Creator -->
+      <div class="quick-task-form">
+        <input type="text" id="newTaskTitle" class="task-input" placeholder="Add lab record or homework..." onkeypress="if(event.key==='Enter') addQuickTask()" />
+        <button onclick="addQuickTask()" class="task-add-btn">+ Add</button>
       </div>
-
-      <div id="taskListContainer" style="margin-top: 8px;"></div>
+      
+      <div id="taskListContainer" style="margin-top: 10px;"></div>
     </div>
 
-    <!-- 4. RECENTLY CHECKED PINS (Dynamic History instead of fixed data) -->
-    <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div>
-          <div class="mono" style="font-size: 10px; color: var(--primary); font-weight: 700;">QUICK ACCESS</div>
-          <div style="font-size: 15px; font-weight: 800;">Recently Extracted PINs</div>
-        </div>
-        <button onclick="clearPinHistory()" class="mono" style="background: none; border: none; color: var(--muted); font-size: 11px; cursor: pointer;">Clear</button>
-      </div>
-      <div id="recentPinsContainer" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;"></div>
+    <!-- 4. CLASSMATE PIN FINDER DIRECTORY -->
+    <div class="directory-card">
+      <div class="mono" style="font-size: 10px; color: var(--cyan); font-weight: 800;">STUDENT DIRECTORY (66 STUDENTS)</div>
+      <div style="font-size: 15px; font-weight: 900; color: #FFF; margin-top: 2px;">Classmate PIN Lookup</div>
+      <input type="text" id="studentSearch" class="search-box mono" placeholder="🔍 Search classmate name or PIN (e.g. 051)..." oninput="renderDirectory()" />
+      <div id="directoryList" class="student-pill-list"></div>
     </div>
 
-    <!-- 5. DEVELOPER & SUPPORT FOOTER -->
-    <div class="card" style="text-align: center;">
-      <div class="mono" style="font-size: 10px; color: var(--primary); font-weight: 700;">WEB HOST & DEVELOPER</div>
-      <div style="font-size: 17px; font-weight: 800; margin-top: 2px;">Ganta Sreejith Reddy</div>
-      <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">
-        DECE 1st Year · JNGP Polytechnic, Ramanthapur
+    <!-- 5. WEB HOST & CUSTOMER SERVICE CONTACT SECTION -->
+    <div class="footer-contact-card">
+      <div style="width: 50px; height: 50px; margin: 0 auto 10px; background: linear-gradient(135deg, #06B6D4, #EC4899); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3);">
+        👨‍💻
+      </div>
+      <div class="mono" style="font-size: 10px; color: var(--cyan); font-weight: 800; letter-spacing: 1px;">WEB HOST & DEVELOPER</div>
+      <div style="font-size: 18px; font-weight: 900; color: #FFF; margin-top: 2px;">Ganta Sreejith Reddy</div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+        ECE 1st Year · <b>JNGP POLYTECHNIC COLLEGE</b>, Ramanthapur
       </div>
 
-      <div class="contact-grid">
-        <a href="https://wa.me/919063576302?text=Hi%20Sreejith,%20I%20am%20using%20the%20ECE%20Hub%20app" target="_blank" class="social-btn bg-wa">
-          WhatsApp
+      <div style="border-top: 1px solid rgba(255,255,255,0.08); margin: 14px 0 12px; padding-top: 12px;">
+        <div class="mono" style="font-size: 11px; font-weight: 800; color: var(--pink);">CUSTOMER SERVICE & SUPPORT</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+          Facing any issue or timetable mismatch? Contact me directly!
+        </div>
+      </div>
+
+      <div class="contact-links-grid">
+        <a href="https://wa.me/919063576302?text=Hi%20Sreejith,%20I%20have%20an%20issue%20with%20the%20ECE%20Time%20Tracker%20app" target="_blank" class="contact-btn btn-wa">
+          <span>💬</span> WhatsApp
         </a>
-        <a href="https://www.instagram.com/srnest_hub?xtok=MTh2eWtpeHd1Mzhraw==" target="_blank" class="social-btn bg-ig">
-          @srnest_hub
+        <a href="https://www.instagram.com/srnest_hub?xtok=MTh2eWtpeHd1Mzhraw==" target="_blank" class="contact-btn btn-ig">
+          <span>📸</span> Instagram
         </a>
-        <a href="tel:9063576302" class="social-btn bg-call">
-          Call
+        <a href="tel:9063576302" class="contact-btn btn-call">
+          <span>📞</span> Call
         </a>
+      </div>
+      
+      <div class="mono" style="font-size: 10px; color: var(--text-muted); margin-top: 14px;">
+        Number: +91 9063576302 · IG: @srnest_hub
       </div>
     </div>
   </div>
 </div>
 
 <script>
-// API Configuration using your provided keys and endpoint
-const API_CONFIG = {
-  baseUrl: "https://0r1gmpo9bh.execute-api.ap-south-2.amazonaws.com/api",
-  apiKey: "d1d519447c6f0839a6f4995ac579f7e1",
-  headers: {
-    "x-api-key": "d1d519447c6f0839a6f4995ac579f7e1",
-    "x-sbtet-connect-app": "true",
-    "Accept": "application/json"
-  }
-};
+const STUDENTS = [
+  { pin: "26002-EC-001", name: "KARRI SRAVANI" },
+  { pin: "26002-EC-002", name: "SHAIK SHARFUDDIN" },
+  { pin: "26002-EC-003", name: "GUGULOTH KAVERI" },
+  { pin: "26002-EC-004", name: "JELLA VISHAL" },
+  { pin: "26002-EC-005", name: "PANDILLA VARSHITH" },
+  { pin: "26002-EC-006", name: "NIMMAKANTI VISHNU TEJA" },
+  { pin: "26002-EC-007", name: "KAPARAVENA LAXMI PRASANNA" },
+  { pin: "26002-EC-008", name: "TEPPA SUPRITHA" },
+  { pin: "26002-EC-009", name: "LINGANOLA VISHWANATH REDDY" },
+  { pin: "26002-EC-010", name: "MAMIDIMADA PAVAN" },
+  { pin: "26002-EC-011", name: "NAGULA ASHVITHA" },
+  { pin: "26002-EC-012", name: "GOUNIKADI LAVANYA" },
+  { pin: "26002-EC-013", name: "BALNE JAHNAVI" },
+  { pin: "26002-EC-014", name: "KONDALA YUGENDER YADAV" },
+  { pin: "26002-EC-015", name: "GUNTUKA SAHASRA" },
+  { pin: "26002-EC-016", name: "MUKKERA SPANDANA" },
+  { pin: "26002-EC-017", name: "GANDHAMALA HARSHAVARDHAN" },
+  { pin: "26002-EC-018", name: "KASINA CHAKRI" },
+  { pin: "26002-EC-019", name: "VIGNESHWAR MISKIN" },
+  { pin: "26002-EC-020", name: "BALLA SAHITHI" },
+  { pin: "26002-EC-021", name: "KOLANUPAKA NITHYA SRI" },
+  { pin: "26002-EC-022", name: "KURELLA SANJANA" },
+  { pin: "26002-EC-023", name: "C.SAI KUMAR" },
+  { pin: "26002-EC-024", name: "GUMMADAVELLI SREE SAI RAGHAV" },
+  { pin: "26002-EC-025", name: "SALLA KRISHIKA" },
+  { pin: "26002-EC-026", name: "KETHAVATH SRINU NAIK" },
+  { pin: "26002-EC-027", name: "TOTTADI GOWTHAM" },
+  { pin: "26002-EC-028", name: "U VAISHNAVI" },
+  { pin: "26002-EC-029", name: "BANKA TEJASHWI" },
+  { pin: "26002-EC-030", name: "SHIRAMSHETTY SRIDATHU" },
+  { pin: "26002-EC-031", name: "DEEPIKA SHIVAJI MANTHEN" },
+  { pin: "26002-EC-032", name: "CHALIGANTI SUSHANTH" },
+  { pin: "26002-EC-033", name: "DHEERAVATH PRATHIKA" },
+  { pin: "26002-EC-034", name: "RACHURI ARCHANA" },
+  { pin: "26002-EC-035", name: "RATHOD SHIVA SHANKAR" },
+  { pin: "26002-EC-036", name: "CHINTHAGALLA DIWIK MANIPRASAD" },
+  { pin: "26002-EC-037", name: "GOKINI KIRANMAI" },
+  { pin: "26002-EC-038", name: "BANAVATH KIRAN" },
+  { pin: "26002-EC-039", name: "PULI RIYON PRATHIK" },
+  { pin: "26002-EC-040", name: "PADIGELA LASYAPRIYA" },
+  { pin: "26002-EC-041", name: "GURRAM DAIVIKA" },
+  { pin: "26002-EC-042", name: "JATOTH NANDEESHWAR" },
+  { pin: "26002-EC-043", name: "SHAFIA SULTANA" },
+  { pin: "26002-EC-044", name: "VADIYALA SAI ANVESH REDDY" },
+  { pin: "26002-EC-045", name: "DAIDA SATHVIK" },
+  { pin: "26002-EC-046", name: "CHALAMALASHETTY DHIRAJ SAI SATHWIK" },
+  { pin: "26002-EC-047", name: "JORREGALA KARTHIK" },
+  { pin: "26002-EC-048", name: "PATANA LUCKY" },
+  { pin: "26002-EC-049", name: "CHILUKA KARTHIK" },
+  { pin: "26002-EC-050", name: "MD ABRAR PASHA" },
+  { pin: "26002-EC-051", name: "GANTA SREEJITH REDDY" },
+  { pin: "26002-EC-052", name: "TUPUDA SWETHA" },
+  { pin: "26002-EC-053", name: "GEETHIKA S" },
+  { pin: "26002-EC-054", name: "ERRA INDRAJA" },
+  { pin: "26002-EC-055", name: "MACHA SATHWIK" },
+  { pin: "26002-EC-056", name: "MALLIPUDI ABHINASH" },
+  { pin: "26002-EC-057", name: "BATHULA LUCKY JAISEEL" },
+  { pin: "26002-EC-058", name: "V.TILAK KUMAR REDDY" },
+  { pin: "26002-EC-059", name: "ARAMALLA AKANKSH" },
+  { pin: "26002-EC-060", name: "KARNE SHARANYA" },
+  { pin: "26002-EC-061", name: "BASHETTY VARSHITH KUMAR" },
+  { pin: "26002-EC-062", name: "KOMPALLY SRI SANJANA" },
+  { pin: "26002-EC-063", name: "VASAM JASHWANTH" },
+  { pin: "26002-EC-064", name: "PALAKURA SHIVA SHANKER" },
+  { pin: "26002-EC-065", name: "REBBANAMONI GANESH" },
+  { pin: "26002-EC-066", name: "SIRRA MADHUPRIYA" }
+];
 
 // Updated DECE (C-26) 1st Year (Odd) 2026-27 Timetable (10:00 AM - 04:30 PM)
 const TIMETABLE = {
@@ -573,32 +732,37 @@ const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 let currentUser = null;
 let selectedDay = "Monday";
 let userTasks = [];
-let recentPins = [];
-
-// Helper: Format short PINs like "051" into "26002-EC-051", while keeping any full PIN like "25001-CM-012" intact
-function normalizePin(input) {
-  const raw = input.trim().toUpperCase();
-  if (!raw) return "";
-  if (/^\d{1,3}$/.test(raw)) {
-    return `26002-EC-${raw.padStart(3, "0")}`;
-  }
-  return raw;
-}
+let deferredInstallPrompt = null;
 
 function init() {
   const now = new Date();
   const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const todayName = dayNames[now.getDay()];
-  if (DAYS.includes(todayName)) selectedDay = todayName;
+  const currentDayName = dayNames[now.getDay()];
+  
+  if (DAYS.includes(currentDayName)) {
+    selectedDay = currentDayName;
+  }
 
-  userTasks = JSON.parse(localStorage.getItem("ece_tasks") || "[]");
-  recentPins = JSON.parse(localStorage.getItem("ece_recent_pins") || "[]");
+  const savedTasks = localStorage.getItem("ece_tasks");
+  userTasks = savedTasks ? JSON.parse(savedTasks) : [];
 
   const savedUser = localStorage.getItem("ece_user");
-  if (savedUser) {
+  if(savedUser) {
     currentUser = JSON.parse(savedUser);
     showApp();
   }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    document.getElementById("installBanner").style.display = "flex";
+  });
+
+  // Prevent accidental mobile back button from exiting app
+  window.history.pushState(null, "", window.location.href);
+  window.onpopstate = function () {
+    window.history.pushState(null, "", window.location.href);
+  };
 
   updateClock();
   setInterval(updateClock, 1000);
@@ -608,29 +772,46 @@ function showToast(msg) {
   const t = document.getElementById("toast");
   t.innerText = msg;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2400);
+  setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-function copyText(txt) {
-  navigator.clipboard.writeText(txt);
-  showToast("📋 Copied: " + txt);
+function copyPinToast(pinText) {
+  navigator.clipboard.writeText(pinText);
+  showToast("📋 Copied: " + pinText);
 }
 
-// Universal Login: Accepts ANY PIN without fixed list restrictions
-function handleLogin() {
-  const rawVal = document.getElementById("pinInput").value;
-  const formattedPin = normalizePin(rawVal);
-
-  if (!formattedPin || formattedPin.length < 3) {
-    const err = document.getElementById("loginError");
-    err.innerText = "Please enter a valid PIN (e.g. 26002-EC-051)";
-    err.style.display = "block";
-    return;
+function copyUserPinAuto() {
+  if (currentUser && currentUser.pin) {
+    navigator.clipboard.writeText(currentUser.pin);
+    showToast("📋 PIN " + currentUser.pin + " Copied!");
   }
+}
 
-  currentUser = { pin: formattedPin, name: "Student (" + formattedPin + ")" };
-  localStorage.setItem("ece_user", JSON.stringify(currentUser));
-  showApp();
+function installPWA() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(() => {
+      deferredInstallPrompt = null;
+      document.getElementById("installBanner").style.display = "none";
+    });
+  } else {
+    showToast("Tap Chrome menu (⋮) → 'Add to Home screen'");
+  }
+}
+
+function handleLogin() {
+  const val = document.getElementById("pinInput").value.trim().toUpperCase();
+  if(!val) return;
+  
+  const found = STUDENTS.find(s => s.pin.toUpperCase().includes(val) || val.includes(s.pin.split('-').pop()));
+  if(found) {
+    currentUser = found;
+    localStorage.setItem("ece_user", JSON.stringify(currentUser));
+    showApp();
+  } else {
+    document.getElementById("loginError").innerText = "Invalid PIN! Please check and try again.";
+    document.getElementById("loginError").style.display = "block";
+  }
 }
 
 function handleLogout() {
@@ -641,171 +822,14 @@ function handleLogout() {
 function showApp() {
   document.getElementById("loginScreen").style.display = "none";
   document.getElementById("mainApp").style.display = "flex";
-
+  
   document.getElementById("userName").innerText = currentUser.name;
   document.getElementById("userPin").innerText = currentUser.pin;
-  document.getElementById("anyPinInput").value = currentUser.pin;
-
+  
   renderTasks();
   renderDayButtons();
   renderDashboard();
-  renderRecentPins();
-
-  // Automatically extract attendance for logged-in PIN via API
-  fetchAttendanceByPin(currentUser.pin, true);
-}
-
-// Universal API Extractor for ANY PIN
-async function fetchAttendanceByPin(overridePin, isLoginFetch = false) {
-  const inputEl = document.getElementById("anyPinInput");
-  const targetPin = normalizePin(overridePin || inputEl.value);
-
-  if (!targetPin) {
-    showToast("Please enter a PIN first");
-    return;
-  }
-
-  inputEl.value = targetPin;
-  const statusPill = document.getElementById("apiStatusPill");
-  const resultBox = document.getElementById("apiResultContainer");
-
-  statusPill.innerText = "Loading...";
-  resultBox.innerHTML = `<div class="mono" style="font-size: 12px; color: var(--muted); text-align: center; padding: 14px;">Extracting live data for <b>${targetPin}</b>...</div>`;
-
-  const url = `${API_CONFIG.baseUrl}/attendance?pin=${encodeURIComponent(targetPin)}`;
-
-  try {
-    const response = await fetch(url, {
-      method: "GET",
-      headers: API_CONFIG.headers,
-      referrer: "https://sbtetconnect.app/",
-      referrerPolicy: "unsafe-url"
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    statusPill.innerText = "Live Extracted";
-    renderApiData(data, targetPin, isLoginFetch);
-  } catch (error) {
-    statusPill.innerText = "API Error";
-    resultBox.innerHTML = `
-      <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: 14px; padding: 12px;">
-        <div style="font-size: 12px; font-weight: 700; color: var(--rose);">Unable to extract directly (${error.message})</div>
-        <div class="mono" style="font-size: 11px; color: var(--muted); margin-top: 4px;">
-          Check if the PIN is valid or ensure CORS is enabled on the API gateway for your domain.
-        </div>
-      </div>
-    `;
-  }
-}
-
-// Dynamically parses whatever JSON structure the API returns for ANY student PIN
-function renderApiData(raw, pin, isLoginFetch) {
-  const resultBox = document.getElementById("apiResultContainer");
-
-  // Unwrap nested arrays or objects returned by API
-  const root = raw?.data || raw?.result || raw?.Table?.[0] || (Array.isArray(raw) ? raw[0] : raw) || {};
-
-  const studentName =
-    root.StudentName || root.studentName || root.Name || root.name || root.STUDENT_NAME || `PIN: ${pin}`;
-  const percentage =
-    root.Percentage ?? root.percentage ?? root.AttendancePercentage ?? root.totalPercentage ?? root.PERCENTAGE ?? "--";
-  const present =
-    root.PresentDays ?? root.presentDays ?? root.TotalPresent ?? root.attendedClasses ?? root.PRESENT_DAYS ?? "--";
-  const working =
-    root.WorkingDays ?? root.workingDays ?? root.TotalWorkingDays ?? root.totalClasses ?? root.WORKING_DAYS ?? "--";
-
-  // Update header name dynamically from API if this is the logged-in user
-  if (isLoginFetch || (currentUser && currentUser.pin === pin)) {
-    currentUser.name = studentName;
-    localStorage.setItem("ece_user", JSON.stringify(currentUser));
-    document.getElementById("userName").innerText = studentName;
-  }
-
-  // Save to recent PINs history dynamically
-  saveRecentPin(pin, studentName, percentage);
-
-  const pctNum = parseFloat(percentage);
-  const pctColor = !isNaN(pctNum)
-    ? (pctNum >= 75 ? "var(--emerald)" : pctNum >= 65 ? "var(--amber)" : "var(--rose)")
-    : "var(--primary)";
-
-  // Collect any additional fields returned by the API (Branch, Semester, College, etc.)
-  const extraRows = Object.entries(root)
-    .filter(([k, v]) => typeof v !== "object" && v !== null && !["StudentName","studentName","Name","name","Percentage","percentage","PresentDays","presentDays","WorkingDays","workingDays"].includes(k))
-    .slice(0, 8)
-    .map(([k, v]) => `
-      <div class="detail-row">
-        <span class="mono" style="color: var(--muted);">${k}</span>
-        <span class="mono" style="font-weight: 700; color: var(--text);">${v}</span>
-      </div>
-    `).join("");
-
-  resultBox.innerHTML = `
-    <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px;">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div>
-          <div style="font-size: 14px; font-weight: 800; color: var(--text);">${studentName}</div>
-          <div class="mono" style="font-size: 11px; color: var(--primary); margin-top: 2px;">${pin}</div>
-        </div>
-        <button onclick="copyText('${pin}')" class="mono" style="background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 8px; font-size: 10px; cursor: pointer;">Copy PIN</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="mono stat-val" style="color: ${pctColor};">${percentage}${String(percentage).includes('%') ? '' : '%'}</div>
-          <div class="mono stat-lbl">ATTENDANCE</div>
-        </div>
-        <div class="stat-box">
-          <div class="mono stat-val">${present}</div>
-          <div class="mono stat-lbl">PRESENT</div>
-        </div>
-        <div class="stat-box">
-          <div class="mono stat-val">${working}</div>
-          <div class="mono stat-lbl">WORKING</div>
-        </div>
-      </div>
-
-      ${extraRows ? `<div class="details-list">${extraRows}</div>` : ''}
-    </div>
-  `;
-}
-
-function saveRecentPin(pin, name, pct) {
-  recentPins = recentPins.filter(item => item.pin !== pin);
-  recentPins.unshift({ pin, name, pct });
-  recentPins = recentPins.slice(0, 8);
-  localStorage.setItem("ece_recent_pins", JSON.stringify(recentPins));
-  renderRecentPins();
-}
-
-function renderRecentPins() {
-  const container = document.getElementById("recentPinsContainer");
-  if (!container) return;
-
-  if (recentPins.length === 0) {
-    container.innerHTML = `<div class="mono" style="font-size: 11px; color: var(--muted); text-align: center; padding: 10px;">Enter any PIN above to extract & save here.</div>`;
-    return;
-  }
-
-  container.innerHTML = recentPins.map(item => `
-    <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">
-      <div>
-        <div style="font-size: 13px; font-weight: 700;">${item.name}</div>
-        <div class="mono" style="font-size: 10px; color: var(--primary);">${item.pin} ${item.pct && item.pct !== '--' ? '· ' + item.pct + '%' : ''}</div>
-      </div>
-      <button onclick="fetchAttendanceByPin('${item.pin}')" class="mono" style="background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--primary); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Extract</button>
-    </div>
-  `).join("");
-}
-
-function clearPinHistory() {
-  recentPins = [];
-  localStorage.removeItem("ece_recent_pins");
-  renderRecentPins();
+  renderDirectory();
 }
 
 function updateClock() {
@@ -815,118 +839,29 @@ function updateClock() {
   renderDashboard();
 }
 
-/* TIMETABLE RENDERER */
-function renderDayButtons() {
-  const container = document.getElementById("daySelector");
-  container.innerHTML = DAYS.map(d => `
-    <button onclick="selectDay('${d}')" class="day-btn ${d === selectedDay ? 'active' : ''}">
-      ${d.slice(0,3).toUpperCase()}
-    </button>
-  `).join('');
-}
-
-function selectDay(d) {
-  selectedDay = d;
-  renderDayButtons();
-  renderDashboard();
-}
-
-function getPeriodStatus() {
-  const now = new Date();
-  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  if (selectedDay !== dayNames[now.getDay()]) return { activeId: null };
-
-  const currentSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-  const list = TIMETABLE[selectedDay] || [];
-
-  for (let slot of list) {
-    const [sH, sM] = slot.start.split(":").map(Number);
-    const [eH, eM] = slot.end.split(":").map(Number);
-    const startSec = sH * 3600 + sM * 60;
-    const endSec = eH * 3600 + eM * 60;
-
-    if (currentSeconds >= startSec && currentSeconds < endSec) {
-      const remainingMins = Math.ceil((endSec - currentSeconds) / 60);
-      const progressPct = Math.min(100, Math.max(0, ((currentSeconds - startSec) / (endSec - startSec)) * 100)).toFixed(1);
-      return { activeId: slot.periodId, remainingMins, progressPct };
-    }
-  }
-  return { activeId: null };
-}
-
-function renderDashboard() {
-  const status = getPeriodStatus();
-  const list = TIMETABLE[selectedDay] || [];
-  const activeSubject = list.find(item => item.periodId === status.activeId);
-  const nextSubject = status.activeId ? list.find(item => item.periodId === status.activeId + 1) : null;
-
-  const spotlightEl = document.getElementById("spotlightContainer");
-  if (!spotlightEl) return;
-
-  if (activeSubject) {
-    spotlightEl.innerHTML = `
-      <div class="spotlight-box">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <span class="live-badge">● LIVE NOW</span>
-          <span class="mono" style="font-size: 11px; font-weight: 700; color: var(--emerald);">${status.remainingMins} mins left</span>
-        </div>
-        <div style="font-size: 18px; font-weight: 800;">${activeSubject.subject}</div>
-        <div class="mono" style="font-size: 11px; color: var(--muted); margin-top: 2px;">⏰ ${activeSubject.label}</div>
-        <div class="progress-track">
-          <div class="progress-bar" style="width: ${status.progressPct}%;"></div>
-        </div>
-        ${nextSubject ? `<div class="mono" style="font-size: 10px; color: var(--muted); margin-top: 8px;">Up Next: <b style="color: var(--text);">${nextSubject.subject}</b></div>` : ''}
-      </div>
-    `;
-  } else {
-    spotlightEl.innerHTML = `
-      <div class="spotlight-box idle">
-        <div class="mono" style="font-size: 10px; color: var(--muted); font-weight: 700;">STATUS · ${selectedDay.toUpperCase()}</div>
-        <div style="font-size: 14px; font-weight: 700; margin-top: 2px;">No ongoing class right now</div>
-        <div class="mono" style="font-size: 10px; color: var(--primary); margin-top: 3px;">College Hours: 10:00 AM – 04:30 PM</div>
-      </div>
-    `;
-  }
-
-  document.getElementById("scheduleContainer").innerHTML = list.map(item => {
-    const isActive = item.periodId === status.activeId;
-    return `
-      <div class="period-row ${item.type} ${isActive ? 'active' : ''}">
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="mono" style="font-size: 10px; color: var(--muted); font-weight: 700;">P${item.periodId}</span>
-            <span style="font-size: 14px; font-weight: 700;">${item.subject}</span>
-            ${item.type === 'lab' ? '<span class="mono" style="font-size: 9px; background: rgba(56,189,248,0.15); color: var(--primary); padding: 2px 6px; border-radius: 4px;">LAB</span>' : ''}
-          </div>
-          <div class="mono" style="font-size: 10px; color: var(--muted); margin-top: 3px;">⏰ ${item.label}</div>
-        </div>
-        <div style="font-size: 16px;">${item.type === 'lunch' ? '🍱' : item.type === 'lab' ? '💻' : '📖'}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-/* TASKS BOARD */
+/* UPGRADED TASKS BOARD */
 function renderTasks() {
   const container = document.getElementById("taskListContainer");
   const badge = document.getElementById("taskCountBadge");
   if (!container) return;
 
-  badge.innerText = `${userTasks.filter(t => !t.done).length} Pending`;
+  const pendingCount = userTasks.filter(t => !t.done).length;
+  badge.innerText = `${pendingCount} Pending`;
 
   if (userTasks.length === 0) {
-    container.innerHTML = `<div class="mono" style="font-size: 11px; color: var(--muted); text-align: center; padding: 10px;">No pending tasks.</div>`;
+    container.innerHTML = `<div class="mono" style="font-size: 11px; color: var(--text-muted); text-align: center; padding: 12px;">No pending work! Type above to save lab records or notes.</div>`;
     return;
   }
 
   container.innerHTML = userTasks.map(t => `
     <div class="task-item">
       <div style="flex: 1;">
-        <div style="font-weight: 700; font-size: 13px; ${t.done ? 'text-decoration: line-through; opacity: 0.5;' : ''}">${t.title}</div>
-        <div class="mono" style="font-size: 10px; color: var(--muted); margin-top: 2px;">Added: ${t.due}</div>
+        <span class="task-tag tag-record">TASK</span>
+        <span class="${t.done ? 'tag-done' : ''}" style="font-weight: 700; font-size: 13px; color: ${t.done ? '#94A3B8' : '#FFF'};">${t.title}</span>
+        <div class="mono" style="font-size: 10px; color: var(--text-muted); margin-top: 3px;">Added: ${t.due}</div>
       </div>
-      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width: 18px; height: 18px; accent-color: var(--emerald); cursor: pointer;"/>
-      <button onclick="deleteTask(${t.id})" style="background: rgba(244,63,94,0.15); border: none; color: var(--rose); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Del</button>
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width: 18px; height: 18px; accent-color: #10B981; cursor: pointer;"/>
+      <button onclick="deleteTask(${t.id})" class="del-btn">🗑️</button>
     </div>
   `).join('');
 }
@@ -936,15 +871,17 @@ function addQuickTask() {
   const title = input.value.trim();
   if (!title) return;
 
+  const todayStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   userTasks.unshift({
     id: Date.now(),
-    title,
-    due: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
+    title: title,
+    due: todayStr,
     done: false
   });
   input.value = "";
   localStorage.setItem("ece_tasks", JSON.stringify(userTasks));
   renderTasks();
+  showToast("✅ Work added to board!");
 }
 
 function toggleTask(id) {
@@ -957,6 +894,127 @@ function deleteTask(id) {
   userTasks = userTasks.filter(t => t.id !== id);
   localStorage.setItem("ece_tasks", JSON.stringify(userTasks));
   renderTasks();
+}
+
+/* CLASSMATE DIRECTORY SEARCH */
+function renderDirectory() {
+  const q = (document.getElementById("studentSearch")?.value || "").trim().toUpperCase();
+  const listEl = document.getElementById("directoryList");
+  if (!listEl) return;
+
+  const filtered = STUDENTS.filter(s => s.name.includes(q) || s.pin.includes(q)).slice(0, 15);
+  listEl.innerHTML = filtered.map(s => `
+    <div class="student-row">
+      <div>
+        <div style="font-weight: 700; color: #FFF;">${s.name}</div>
+        <div class="mono" style="font-size: 10px; color: var(--cyan);">${s.pin}</div>
+      </div>
+      <button onclick="copyPinToast('${s.pin}')" class="mono" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.4); color: var(--cyan); padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; cursor: pointer;">Copy PIN</button>
+    </div>
+  `).join('');
+}
+
+/* TIMETABLE & LIVE PROGRESS LOGIC */
+function renderDayButtons() {
+  const container = document.getElementById("daySelector");
+  container.innerHTML = DAYS.map(d => `
+    <button onclick="selectDay('${d}')" class="day-pill ${d === selectedDay ? 'active' : ''}">
+      ${d.slice(0,3).toUpperCase()}
+    </button>
+  `).join('');
+}
+
+function selectDay(d) { 
+  selectedDay = d; 
+  renderDayButtons(); 
+  renderDashboard(); 
+}
+
+function getPeriodStatus() {
+  const now = new Date();
+  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const todayName = dayNames[now.getDay()];
+
+  if (selectedDay !== todayName) return { activeId: null };
+
+  const currentSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  const daySchedule = TIMETABLE[selectedDay] || [];
+
+  for (let slot of daySchedule) {
+    const [sHours, sMins] = slot.start.split(":").map(Number);
+    const [eHours, eMins] = slot.end.split(":").map(Number);
+    const startSec = sHours * 3600 + sMins * 60;
+    const endSec = eHours * 3600 + eMins * 60;
+
+    if (currentSeconds >= startSec && currentSeconds < endSec) {
+      const totalDuration = endSec - startSec;
+      const elapsed = currentSeconds - startSec;
+      const remainingMins = Math.ceil((endSec - currentSeconds) / 60);
+      const progressPct = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100)).toFixed(1);
+      return { activeId: slot.periodId, remainingMins, progressPct };
+    }
+  }
+  return { activeId: null };
+}
+
+function renderDashboard() {
+  const status = getPeriodStatus();
+  const activePeriodId = status.activeId;
+  const list = TIMETABLE[selectedDay] || [];
+  
+  const activeSubject = list.find(item => item.periodId === activePeriodId);
+  const nextSubject = activePeriodId ? list.find(item => item.periodId === activePeriodId + 1) : null;
+
+  const spotlightEl = document.getElementById("spotlightContainer");
+  if (activeSubject) {
+    spotlightEl.innerHTML = `
+      <div class="spotlight-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div class="live-pill"><span class="live-dot"></span> SESSION ${activeSubject.periodId} LIVE</div>
+          <span class="mono" style="font-size: 11px; font-weight: 800; color: var(--emerald);">${status.remainingMins} mins left</span>
+        </div>
+        <div style="font-size: 20px; font-weight: 900; color: #FFF; margin-bottom: 4px;">${activeSubject.subject}</div>
+        <div class="mono" style="font-size: 11px; color: #E0E7FF;">⏰ ${activeSubject.label}</div>
+        <div class="period-progress-bg">
+          <div class="period-progress-fill" style="width: ${status.progressPct}%;"></div>
+        </div>
+        ${nextSubject ? `<div class="mono" style="font-size: 10px; color: var(--text-muted); margin-top: 8px;">⏭️ Up Next: <b style="color:#FFF;">${nextSubject.subject}</b></div>` : ''}
+      </div>
+    `;
+  } else {
+    spotlightEl.innerHTML = `
+      <div class="spotlight-card idle">
+        <div class="mono" style="font-size: 10px; color: var(--text-muted); font-weight: 700;">CLASS STATUS · ${selectedDay.toUpperCase()}</div>
+        <div style="font-size: 15px; font-weight: 800; color: #FFF; margin-top: 2px;">No class currently ongoing</div>
+        <div class="mono" style="font-size: 10px; color: var(--cyan); margin-top: 4px;">College Hours: 10:00 AM – 04:30 PM</div>
+      </div>
+    `;
+  }
+
+  document.getElementById("scheduleContainer").innerHTML = list.map(item => {
+    const isActive = item.periodId === activePeriodId;
+    const isLab = item.type === 'lab';
+    const isLunch = item.type === 'lunch';
+
+    return `
+      <div class="period-item ${isLab ? 'lab-period' : isLunch ? 'lunch-period' : ''} ${isActive ? 'active-item' : ''}">
+        <div style="padding-left: 6px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="mono" style="font-size: 10px; color: var(--text-muted); font-weight: 800;">P${item.periodId}</span>
+            <span style="font-size: 14px; font-weight: 800; color: ${isActive ? 'var(--cyan)' : '#FFF'};">${item.subject}</span>
+            ${isActive ? '<span class="live-pill" style="font-size: 8px; padding: 2px 6px;">NOW</span>' : ''}
+            ${isLab ? '<span class="mono" style="font-size: 9px; color: var(--cyan); background: rgba(6,182,212,0.15); padding: 2px 5px; border-radius: 4px;">LAB</span>' : ''}
+          </div>
+          <div class="mono" style="font-size: 10px; color: var(--text-muted); margin-top: 3px;">
+            ⏰ ${item.label}
+          </div>
+        </div>
+        <div style="font-size: 18px;">
+          ${isLunch ? '🍱' : isLab ? '💻' : '📖'}
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 window.onload = init;
