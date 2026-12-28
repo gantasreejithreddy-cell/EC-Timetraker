@@ -6,8 +6,12 @@
 <meta name="theme-color" content="#050811"/>
 <title>ECE Hub – JNGP Ramanthapur</title>
 
-<!-- Web App Manifest for Direct Home Screen Installation -->
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22ECE%20Time%20Tracker%22%2C%22short_name%22%3A%22ECE%20Hub%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23050811%22%2C%22theme_color%22%3A%22%23050811%22%7D"/>
+<!-- PWA Manifest & iOS Home Screen Support -->
+<link rel="manifest" href="./manifest.json"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="ECE Hub"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%23050811'/><text x='96' y='118' font-family='sans-serif' font-size='64' font-weight='900' fill='%2306B6D4' text-anchor='middle'>ECE</text></svg>"/>
 
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet"/>
 
@@ -758,6 +762,18 @@ function init() {
     document.getElementById("installBanner").style.display = "flex";
   });
 
+  window.addEventListener('appinstalled', () => {
+    document.getElementById("installBanner").style.display = "none";
+    deferredInstallPrompt = null;
+    showToast("✅ ECE Hub installed!");
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('PWA Service Worker registered'))
+      .catch((err) => console.log('SW registration failed:', err));
+  }
+
   // Prevent accidental mobile back button from exiting app
   window.history.pushState(null, "", window.location.href);
   window.onpopstate = function () {
@@ -795,7 +811,7 @@ function installPWA() {
       document.getElementById("installBanner").style.display = "none";
     });
   } else {
-    showToast("Tap Chrome menu (⋮) → 'Add to Home screen'");
+    showToast("Tap browser menu → 'Add to Home screen'");
   }
 }
 
