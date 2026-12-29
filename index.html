@@ -1,6 +1,5 @@
 
-
-```html
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,429 +15,155 @@
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap nav">
-      <a class="brand" href="#home">PolyConnect <span>Telangana</span></a>
-      <nav class="navlinks">
-        <a href="#attendance">Attendance</a>
-        <a href="#tools">Study tools</a>
-        <a href="#planner">Planner</a>
-        <a href="#portals">Official portals</a>
-        <a href="#faq">FAQs</a>
-      </nav>
-    </div>
-  </header>
-
+  <header class="top"><div class="wrap nav"><a class="brand" href="#home">PolyConnect <span>Telangana</span></a><nav class="navlinks"><a href="#attendance">Attendance</a><a href="#tools">Study tools</a><a href="#planner">Planner</a><a href="#portals">Official portals</a><a href="#faq">FAQs</a></nav></div></header>
   <main class="wrap" id="home">
     <section class="hero">
-      <div>
-        <div class="eyebrow">Your diploma student companion</div>
-        <h1>Study smarter.<br><span class="gradient">Stay on track.</span></h1>
-        <p>A simple student hub for Telangana Polytechnic learners. Check attendance, calculate percentages, plan study tasks and reach official student portals from one place.</p>
-        <div class="actions">
-          <a class="btn" href="#attendance">Check attendance</a>
-          <a class="btn secondary" href="#portals">Open student portals</a>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <span class="status"><i class="dot"></i> Student tools ready</span>
-        <strong>One hub.</strong>
-        <small>Attendance • Calculators • Study planner • Official links</small>
-        <p class="note">Independent student utility. Not an official SBTET website.</p>
-      </aside>
+      <div><div class="eyebrow">Your diploma student companion</div><h1>Study smarter.<br><span class="gradient">Stay on track.</span></h1><p>A simple student hub for Telangana Polytechnic learners. Check attendance, calculate percentages, plan study tasks and reach official student portals from one place.</p><div class="actions"><a class="btn" href="#attendance">Check attendance</a><a class="btn secondary" href="#portals">Open student portals</a></div></div>
+      <aside class="hero-card"><span class="status"><i class="dot"></i> Student tools ready</span><strong>One hub.</strong><small>Attendance • Calculators • Study planner • Official links</small><p class="note">Independent student utility. Not an official SBTET website.</p></aside>
     </section>
 
-    <section class="section" id="attendance">
-      <div class="section-head">
-        <div>
-          <h2>Live attendance</h2>
-          <p class="sub">Your PIN is prefilled. Press Fetch attendance to request your live record.</p>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Attendance lookup</h3>
-        <p>Your PIN is sent to the attendance service. Do not enter another student's PIN without permission.</p>
-        <div class="field">
-          <label for="pin">Student PIN</label>
-          <input id="pin" type="text" maxlength="24" placeholder="Enter your diploma PIN" autocomplete="off" />
-        </div>
-        <div class="actions">
-          <button class="btn" id="fetchBtn" type="button" onclick="fetchAttendance()">Fetch attendance</button>
-          <button class="btn secondary" id="clearAttendance" type="button">Clear</button>
-        </div>
-        <div class="note">API connection uses the supplied attendance endpoint or your configured Cloudflare Worker proxy. If calling the API directly, the provider must allow browser CORS requests and any required headers.</div>
+    <section class="section" id="attendance"><div class="section-head"><div><h2>Live attendance</h2><p class="sub">Your PIN is prefilled. Press Fetch attendance to request your live record.</p></div></div>
+      <div class="card"><h3>Attendance lookup</h3><p>Your PIN is sent to the attendance service. Do not enter another student's PIN without permission.</p>
+        <div class="field"><label for="pin">Student PIN</label><input id="pin" type="text" maxlength="24" placeholder="Enter your diploma PIN" autocomplete="off" /></div>
+        <div class="actions"><button class="btn" id="fetchBtn" type="button" onclick="fetchAttendance()">Fetch attendance</button><button class="btn secondary" id="clearAttendance" type="button">Clear</button></div>
+        <div class="note">API connection uses the supplied attendance endpoint or your configured Cloudflare Worker proxy. If calling directly, the provider must allow browser CORS requests and any required headers.</div>
         <div class="result" id="attendanceResult" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="section" id="tools">
-      <div class="section-head">
-        <div>
-          <h2>Quick study tools</h2>
-          <p class="sub">Calculate attendance requirements and marks in seconds.</p>
-        </div>
-      </div>
+    <section class="section" id="tools"><div class="section-head"><div><h2>Quick study tools</h2><p class="sub">Calculate attendance requirements and marks in seconds.</p></div></div>
       <div class="grid">
-        <div class="card">
-          <h3>Attendance calculator</h3>
-          <p>Estimate your attendance percentage and classes needed to reach your target.</p>
-          <div class="smallgrid">
-            <div class="field">
-              <label for="held">Classes held</label>
-              <input id="held" type="number" min="0" placeholder="e.g. 80">
-            </div>
-            <div class="field">
-              <label for="attended">Classes attended</label>
-              <input id="attended" type="number" min="0" placeholder="e.g. 65">
-            </div>
-          </div>
-          <div class="field">
-            <label for="target">Target percentage</label>
-            <input id="target" type="number" min="1" max="100" value="75">
-          </div>
-          <button class="btn" type="button" onclick="calculateAttendance()">Calculate</button>
-          <div class="result" id="calcResult" aria-live="polite"></div>
+        <div class="card"><h3>Attendance calculator</h3><p>Estimate your attendance percentage and classes needed to reach your target.</p>
+          <div class="smallgrid"><div class="field"><label for="held">Classes held</label><input id="held" type="number" min="0" placeholder="e.g. 80"></div><div class="field"><label for="attended">Classes attended</label><input id="attended" type="number" min="0" placeholder="e.g. 65"></div></div>
+          <div class="field"><label for="target">Target percentage</label><input id="target" type="number" min="1" max="100" value="75"></div><button class="btn" type="button" onclick="calculateAttendance()">Calculate</button><div class="result" id="calcResult" aria-live="polite"></div>
         </div>
-
-        <div class="card">
-          <h3>Marks percentage</h3>
-          <p>Calculate your percentage from marks obtained and maximum marks.</p>
-          <div class="field">
-            <label for="obtained">Marks obtained</label>
-            <input id="obtained" type="number" min="0" placeholder="e.g. 420">
-          </div>
-          <div class="field">
-            <label for="maximum">Maximum marks</label>
-            <input id="maximum" type="number" min="1" placeholder="e.g. 500">
-          </div>
-          <button class="btn" type="button" onclick="calculateMarks()">Calculate percentage</button>
-          <div class="result" id="marksResult" aria-live="polite"></div>
+        <div class="card"><h3>Marks percentage</h3><p>Calculate your percentage from marks obtained and maximum marks.</p>
+          <div class="field"><label for="obtained">Marks obtained</label><input id="obtained" type="number" min="0" placeholder="e.g. 420"></div><div class="field"><label for="maximum">Maximum marks</label><input id="maximum" type="number" min="1" placeholder="e.g. 500"></div><button class="btn" type="button" onclick="calculateMarks()">Calculate percentage</button><div class="result" id="marksResult" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="planner">
-      <div class="section-head">
-        <div>
-          <h2>Study planner</h2>
-          <p class="sub">Your tasks are saved only in this browser using local storage.</p>
-        </div>
-      </div>
-      <div class="card">
-        <h3>My study tasks</h3>
-        <div class="field">
-          <label for="taskInput">New task</label>
-          <input id="taskInput" type="text" maxlength="120" placeholder="e.g. Revise Network Theorems">
-        </div>
-        <button class="btn" type="button" onclick="addTask()">Add task</button>
-        <div id="taskList" style="margin-top:12px"></div>
-        <p class="note">Tasks stay on this device/browser. Clearing browser data may remove them.</p>
-      </div>
+    <section class="section" id="planner"><div class="section-head"><div><h2>Study planner</h2><p class="sub">Your tasks are saved only in this browser using local storage.</p></div></div>
+      <div class="card"><h3>My study tasks</h3><div class="field"><label for="taskInput">New task</label><input id="taskInput" type="text" maxlength="120" placeholder="e.g. Revise Network Theorems"></div><button class="btn" type="button" onclick="addTask()">Add task</button><div id="taskList" style="margin-top:12px"></div><p class="note">Tasks stay on this device/browser. Clearing browser data may remove them.</p></div>
     </section>
 
-    <section class="section" id="portals">
-      <div class="section-head">
-        <div>
-          <h2>Official student portals</h2>
-          <p class="sub">Use official websites for notices, results, hall tickets and admissions.</p>
-        </div>
-      </div>
+    <section class="section" id="portals"><div class="section-head"><div><h2>Official student portals</h2><p class="sub">Use official websites for notices, results, hall tickets and admissions.</p></div></div>
       <div class="links">
-        <a class="linktile" href="https://sbtet.telangana.gov.in/" target="_blank" rel="noopener noreferrer">
-          <b>Telangana SBTET</b>
-          <span>Board information and student services ↗</span>
-        </a>
-        <a class="linktile" href="https://polycet.sbtet.telangana.gov.in/" target="_blank" rel="noopener noreferrer">
-          <b>TG POLYCET</b>
-          <span>Polytechnic entrance information ↗</span>
-        </a>
-        <a class="linktile" href="https://tg-ecet.nic.in/" target="_blank" rel="noopener noreferrer">
-          <b>TG ECET</b>
-          <span>Engineering common entrance test ↗</span>
-        </a>
+        <a class="linktile" href="https://sbtet.telangana.gov.in/" target="_blank" rel="noopener noreferrer"><b>Telangana SBTET</b><span>Board information and student services ↗</span></a>
+        <a class="linktile" href="https://polycet.sbtet.telangana.gov.in/" target="_blank" rel="noopener noreferrer"><b>TG POLYCET</b><span>Polytechnic entrance information ↗</span></a>
+        <a class="linktile" href="https://tg-ecet.nic.in/" target="_blank" rel="noopener noreferrer"><b>TG ECET</b><span>Engineering common entrance test ↗</span></a>
       </div>
       <p class="note">Results and hall-ticket pages may change by examination/session. This page links to official portals; it does not claim to fetch result or hall-ticket data automatically.</p>
     </section>
 
-    <section class="section faq" id="faq">
-      <div class="section-head">
-        <div>
-          <h2>Frequently asked questions</h2>
-          <p class="sub">Quick answers about using PolyConnect.</p>
-        </div>
-      </div>
-      <div class="card">
-        <details><summary>Is PolyConnect an official SBTET website?</summary><p>No. It is an independent student utility and is not affiliated with or endorsed by SBTET Telangana.</p></details>
-        <details><summary>How do I check live attendance?</summary><p>Enter your own student PIN in the Live attendance section and press Fetch attendance. The service must be online and allow requests from this website.</p></details>
-        <details><summary>Why is attendance lookup showing an error?</summary><p>Possible reasons include an incorrect PIN, API outage, browser CORS restrictions, an invalid API key, or an additional header requirement from the API provider.</p></details>
-        <details><summary>Can I see exam results here?</summary><p>Use the official SBTET portal link. This page does not currently have a verified results API.</p></details>
-        <details><summary>Can I download my hall ticket here?</summary><p>Open the official SBTET portal and follow the current examination notification. No hall-ticket API has been supplied for automatic downloads.</p></details>
-        <details><summary>Are my study tasks saved?</summary><p>Yes, in local storage on the browser and device you used. They are not uploaded to a server.</p></details>
-        <details><summary>Does the attendance calculator update my official record?</summary><p>No. The calculator is only an estimate. Only the official attendance system maintains your attendance record.</p></details>
-      </div>
-    </section>
+    <section class="section faq" id="faq"><div class="section-head"><div><h2>Frequently asked questions</h2><p class="sub">Quick answers about using PolyConnect.</p></div></div><div class="card">
+      <details><summary>Is PolyConnect an official SBTET website?</summary><p>No. It is an independent student utility and is not affiliated with or endorsed by SBTET Telangana.</p></details>
+      <details><summary>How do I check live attendance?</summary><p>Enter your own student PIN in the Live attendance section and press Fetch attendance. The service must be online and allow requests from this website.</p></details>
+      <details><summary>Why is attendance lookup showing an error?</summary><p>Possible reasons include an incorrect PIN, API outage, browser CORS restrictions, an invalid API key, or an additional header requirement from the API provider.</p></details>
+      <details><summary>Can I see exam results here?</summary><p>Use the official SBTET portal link. This page does not currently have a verified results API.</p></details>
+      <details><summary>Can I download my hall ticket here?</summary><p>Open the official SBTET portal and follow the current examination notification. No hall-ticket API has been supplied for automatic downloads.</p></details>
+      <details><summary>Are my study tasks saved?</summary><p>Yes, in local storage on the browser and device you used. They are not uploaded to a server.</p></details>
+      <details><summary>Does the attendance calculator update my official record?</summary><p>No. The calculator is only an estimate. Only the official attendance system maintains your attendance record.</p></details>
+    </div></section>
   </main>
-
-  <footer>
-    <div class="wrap">© <span id="year"></span> PolyConnect Telangana · Independent student utility · Verify important information with official SBTET announcements.</div>
-  </footer>
-
+  <footer><div class="wrap">© <span id="year"></span> PolyConnect Telangana · Independent student utility · Verify important information with official SBTET announcements.</div></footer>
   <div class="toast" id="toast">Saved</div>
+<script>
+(function(){
+  'use strict';
+  // Paste your Cloudflare Worker URL here once deployed (e.g. 'https://polyconnect-proxy.yourname.workers.dev').
+  const PROXY_URL='';
+  const API_BASE='https://0r1gmpo9bh.execute-api.ap-south-2.amazonaws.com/api';
+  const API_KEY='d1d519447c6f0839a6f4995ac579f7e1';
+  const APP_HEADER_VALUE='';
+  const $=id=>document.getElementById(id);
+  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const show=(id,html,error=false)=>{const e=$(id);e.innerHTML=html;e.classList.add('show');e.classList.toggle('error',!!error)};
+  $('year').textContent=new Date().getFullYear();
+  $('pin').value='26002-EC-051';
 
-  <script>
-    (function () {
-      'use strict';
-      // Optional: paste your Cloudflare Worker URL here (e.g. 'https://polyconnect-proxy.yourname.workers.dev')
-      // When set, requests go through your proxy without exposing API keys or triggering CORS errors.
-      const PROXY_URL = '';
+  function deepFind(o,keys){
+    if(!o||typeof o!=='object')return undefined;
+    for(const k of keys)if(o[k]!==undefined&&o[k]!==null)return o[k];
+    for(const v of Object.values(o)){if(v&&typeof v==='object'){const x=deepFind(v,keys);if(x!==undefined)return x}}
+  }
 
-      const API_BASE = 'https://0r1gmpo9bh.execute-api.ap-south-2.amazonaws.com/api';
-      // Direct fallback credential (only used when PROXY_URL is empty). Rotate if abused.
-      const API_KEY = 'd1d519447c6f0839a6f4995ac579f7e1';
-      // Required header value if the direct API requires it (keep secret inside PROXY_URL env vars instead).
-      const APP_HEADER_VALUE = '';
+  async function fetchAttendance(){
+    const pin=$('pin').value.trim().toUpperCase(),btn=$('fetchBtn');
+    if(!/^[A-Z0-9-]{5,24}$/.test(pin)){show('attendanceResult','Please enter a valid student PIN (letters, numbers and hyphens only).',true);return}
+    btn.disabled=true;btn.textContent='Fetching…';show('attendanceResult','Connecting to the attendance API…');
+    try{
+      const useProxy=Boolean(PROXY_URL.trim());
+      const base=useProxy?PROXY_URL.trim().replace(/\/+$/,''):API_BASE+'/attendance';
+      const targetUrl=base+'?pin='+encodeURIComponent(pin);
+      const headers={'Accept':'application/json'};
+      if(!useProxy){headers['x-api-key']=API_KEY;if(APP_HEADER_VALUE)headers['x-sbtet-connect-app']=APP_HEADER_VALUE}
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+      let response;
+      try{response=await fetch(targetUrl,{method:'GET',headers,cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}
+      const raw=await response.text();let data;try{data=raw?JSON.parse(raw):{}}catch{data={message:raw||'The API returned an empty response.'}}
+      if(!response.ok){const m=deepFind(data,['message','error','detail','Message'])||('HTTP '+response.status+' '+response.statusText);throw new Error(String(m))}
+      const pctRaw=deepFind(data,['attendancePercentage','attendance_percentage','percentage','attendancePercent','attendance_percent','percent']);
+      const attended=deepFind(data,['attended','classesAttended','classes_attended','present','presentCount','present_count']);
+      const total=deepFind(data,['total','classesHeld','classes_held','workingDays','totalClasses','total_classes']);
+      const name=deepFind(data,['studentName','student_name','name']);
+      let pct=Number(String(pctRaw??'').replace('%',''));
+      if(!Number.isFinite(pct)&&Number.isFinite(Number(attended))&&Number(total)>0)pct=Number(attended)/Number(total)*100;
+      let html='<p class="success"><b>API response received successfully.</b></p>';
+      if(name!==undefined)html+='<p><b>Student:</b> '+safe(name)+'</p>';
+      if(Number.isFinite(pct))html+='<div class="stats"><div class="stat"><b>'+pct.toFixed(2)+'%</b><span>Attendance</span></div><div class="stat"><b>'+safe(attended??'—')+'</b><span>Attended</span></div><div class="stat"><b>'+safe(total??'—')+'</b><span>Total classes</span></div></div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></div>';
+      else html+='<p>The API responded, but its attendance fields use an unrecognised format. See the raw response below.</p>';
+      html+='<details><summary>View API response</summary><pre>'+safe(JSON.stringify(data,null,2))+'</pre></details>';
+      show('attendanceResult',html,false);
+    }catch(err){
+      let msg=err&&err.name==='AbortError'?'The request timed out. Please try again.':(err&&err.message)||'Unknown request error.';
+      if(err instanceof TypeError)msg='Browser network/CORS error. The API must allow this origin and the x-api-key header, or route requests through PROXY_URL (e.g. Cloudflare Worker).';
+      show('attendanceResult','<b>Attendance could not be loaded.</b><p>'+safe(msg)+'</p><p class="note">If the upstream API requires x-sbtet-connect-app, a specific Referer, or blocks browser CORS, configure PROXY_URL with a Cloudflare Worker.</p>',true);
+    }finally{btn.disabled=false;btn.textContent='Fetch attendance'}
+  }
+  window.fetchAttendance=fetchAttendance;
 
-      const $ = id => document.getElementById(id);
-      const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[c]));
-      const show = (id, html, error = false) => {
-        const e = $(id);
-        e.innerHTML = html;
-        e.classList.add('show');
-        e.classList.toggle('error', !!error);
-      };
+  window.calculateAttendance=function(){
+    const hRaw=$('held').value.trim(),aRaw=$('attended').value.trim(),tRaw=$('target').value.trim();
+    const h=Number(hRaw),a=Number(aRaw),t=Number(tRaw);
+    if(!hRaw||!aRaw||!tRaw||!Number.isFinite(h)||!Number.isFinite(a)||!Number.isFinite(t)||h<=0||a<0||a>h||t<=0||t>100){
+      show('calcResult','Enter valid values. Target must be between 1 and 100; attended cannot exceed held.',true);return;
+    }
+    const p=a/h*100;
+    let advice;
+    if(p>=t)advice='You have reached your target.';
+    else if(t===100)advice='100% attendance is not reachable once a class has been missed.';
+    else advice='Attend the next '+Math.ceil((t*h-100*a)/(100-t))+' classes without absence to reach '+t+'%.';
+    show('calcResult','<div class="stats"><div class="stat"><b>'+p.toFixed(2)+'%</b><span>Current</span></div><div class="stat"><b>'+a+'</b><span>Attended</span></div><div class="stat"><b>'+h+'</b><span>Held</span></div></div><p>'+advice+'</p>');
+  };
 
-      $('year').textContent = new Date().getFullYear();
-      $('pin').value = '26002-EC-051';
+  window.calculateMarks=function(){
+    const aRaw=$('obtained').value.trim(),mRaw=$('maximum').value.trim();
+    const a=Number(aRaw),m=Number(mRaw);
+    if(!aRaw||!mRaw||!Number.isFinite(a)||!Number.isFinite(m)||m<=0||a<0||a>m){
+      show('marksResult','Enter valid marks. Obtained marks must be between zero and maximum marks.',true);return;
+    }
+    show('marksResult','<b style="font-size:28px">'+(a/m*100).toFixed(2)+'%</b><p>Percentage</p>');
+  };
 
-      function deepFind(o, keys) {
-        if (!o || typeof o !== 'object') return undefined;
-        for (const k of keys) {
-          if (o[k] !== undefined && o[k] !== null) return o[k];
-        }
-        for (const v of Object.values(o)) {
-          if (v && typeof v === 'object') {
-            const x = deepFind(v, keys);
-            if (x !== undefined) return x;
-          }
-        }
-      }
-
-      async function fetchAttendance() {
-        const pin = $('pin').value.trim().toUpperCase();
-        const btn = $('fetchBtn');
-        if (!/^[A-Z0-9-]{5,24}$/.test(pin)) {
-          show('attendanceResult', 'Please enter a valid student PIN (letters, numbers and hyphens only).', true);
-          return;
-        }
-        btn.disabled = true;
-        btn.textContent = 'Fetching…';
-        show('attendanceResult', 'Connecting to the attendance API…');
-        try {
-          const useProxy = Boolean(PROXY_URL.trim());
-          const base = useProxy ? PROXY_URL.trim().replace(/\/+$/, '') : API_BASE + '/attendance';
-          const targetUrl = base + '?pin=' + encodeURIComponent(pin);
-          const headers = { 'Accept': 'application/json' };
-          if (!useProxy) {
-            headers['x-api-key'] = API_KEY;
-            if (APP_HEADER_VALUE) headers['x-sbtet-connect-app'] = APP_HEADER_VALUE;
-          }
-
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 15000);
-          let response;
-          try {
-            response = await fetch(targetUrl, {
-              method: 'GET',
-              headers,
-              cache: 'no-store',
-              signal: controller.signal
-            });
-          } finally {
-            clearTimeout(timer);
-          }
-
-          const raw = await response.text();
-          let data;
-          try {
-            data = raw ? JSON.parse(raw) : {};
-          } catch {
-            data = { message: raw || 'The API returned an empty response.' };
-          }
-
-          if (!response.ok) {
-            const m = deepFind(data, ['message', 'error', 'detail', 'Message']) || ('HTTP ' + response.status + ' ' + response.statusText);
-            throw new Error(String(m));
-          }
-
-          const pctRaw = deepFind(data, ['attendancePercentage', 'attendance_percentage', 'percentage', 'attendancePercent', 'attendance_percent', 'percent']);
-          const attended = deepFind(data, ['attended', 'classesAttended', 'classes_attended', 'present', 'presentCount', 'present_count']);
-          const total = deepFind(data, ['total', 'classesHeld', 'classes_held', 'workingDays', 'totalClasses', 'total_classes']);
-          const name = deepFind(data, ['studentName', 'student_name', 'name']);
-
-          let pct = Number(String(pctRaw ?? '').replace('%', ''));
-          if (!Number.isFinite(pct) && Number.isFinite(Number(attended)) && Number(total) > 0) {
-            pct = (Number(attended) / Number(total)) * 100;
-          }
-
-          let html = '<p class="success"><b>API response received successfully.</b></p>';
-          if (name !== undefined) html += '<p><b>Student:</b> ' + safe(name) + '</p>';
-          if (Number.isFinite(pct)) {
-            html += '<div class="stats">' +
-              '<div class="stat"><b>' + pct.toFixed(2) + '%</b><span>Attendance</span></div>' +
-              '<div class="stat"><b>' + safe(attended ?? '—') + '</b><span>Attended</span></div>' +
-              '<div class="stat"><b>' + safe(total ?? '—') + '</b><span>Total classes</span></div>' +
-              '</div><div class="bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>';
-          } else {
-            html += '<p>The API responded, but its attendance fields use an unrecognised format. See the raw response below.</p>';
-          }
-          html += '<details><summary>View API response</summary><pre>' + safe(JSON.stringify(data, null, 2)) + '</pre></details>';
-          show('attendanceResult', html, false);
-        } catch (err) {
-          let msg = err && err.name === 'AbortError'
-            ? 'The request timed out. Please try again.'
-            : (err && err.message) || 'Unknown request error.';
-          if (err instanceof TypeError) {
-            msg = 'Browser network/CORS error. The API must allow this origin and the x-api-key header, or you must route requests through PROXY_URL (e.g. Cloudflare Worker).';
-          }
-          show(
-            'attendanceResult',
-            '<b>Attendance could not be loaded.</b><p>' + safe(msg) + '</p>' +
-            '<p class="note">If the upstream API requires x-sbtet-connect-app, a specific Referer, or blocks browser CORS, configure PROXY_URL with a Cloudflare Worker.</p>',
-            true
-          );
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'Fetch attendance';
-        }
-      }
-      window.fetchAttendance = fetchAttendance;
-
-      window.calculateAttendance = function () {
-        const hRaw = $('held').value.trim();
-        const aRaw = $('attended').value.trim();
-        const tRaw = $('target').value.trim();
-        const h = Number(hRaw), a = Number(aRaw), t = Number(tRaw);
-
-        if (!hRaw || !aRaw || !tRaw || !Number.isFinite(h) || !Number.isFinite(a) || !Number.isFinite(t) || h <= 0 || a < 0 || a > h || t <= 0 || t > 100) {
-          show('calcResult', 'Enter valid values. Target must be between 1 and 100; attended cannot exceed held.', true);
-          return;
-        }
-
-        const p = (a / h) * 100;
-        let advice;
-        if (p >= t) {
-          advice = 'You have reached your target.';
-        } else if (t === 100) {
-          advice = '100% attendance is not reachable once a class has been missed.';
-        } else {
-          const n = Math.ceil((t * h - 100 * a) / (100 - t));
-          advice = 'Attend the next ' + n + ' classes without absence to reach ' + t + '%.';
-        }
-
-        show(
-          'calcResult',
-          '<div class="stats">' +
-          '<div class="stat"><b>' + p.toFixed(2) + '%</b><span>Current</span></div>' +
-          '<div class="stat"><b>' + a + '</b><span>Attended</span></div>' +
-          '<div class="stat"><b>' + h + '</b><span>Held</span></div>' +
-          '</div><p>' + advice + '</p>'
-        );
-      };
-
-      window.calculateMarks = function () {
-        const aRaw = $('obtained').value.trim();
-        const mRaw = $('maximum').value.trim();
-        const a = Number(aRaw), m = Number(mRaw);
-
-        if (!aRaw || !mRaw || !Number.isFinite(a) || !Number.isFinite(m) || m <= 0 || a < 0 || a > m) {
-          show('marksResult', 'Enter valid marks. Obtained marks must be between zero and maximum marks.', true);
-          return;
-        }
-        show('marksResult', '<b style="font-size:28px">' + ((a / m) * 100).toFixed(2) + '%</b><p>Percentage</p>');
-      };
-
-      let tasks = [];
-      try {
-        const saved = JSON.parse(localStorage.getItem('polyconnect_tasks') || '[]');
-        if (Array.isArray(saved)) tasks = saved.filter(x => x && typeof x.text === 'string');
-      } catch (_) {
-        tasks = [];
-      }
-
-      function save() {
-        try {
-          localStorage.setItem('polyconnect_tasks', JSON.stringify(tasks));
-          render();
-        } catch (_) {
-          toast('Could not save tasks in this browser');
-        }
-      }
-
-      function render() {
-        const list = $('taskList');
-        if (!tasks.length) {
-          list.innerHTML = '<p class="note">No tasks yet. Add your first study task above.</p>';
-          return;
-        }
-        list.innerHTML = tasks.map((t, i) =>
-          '<div class="task ' + (t.done ? 'done' : '') + '">' +
-          '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' data-i="' + i + '" aria-label="Mark task complete">' +
-          '<span style="flex:1">' + safe(t.text) + '</span>' +
-          '<button class="btn secondary deleteTask" data-i="' + i + '" type="button">Delete</button>' +
-          '</div>'
-        ).join('');
-      }
-
-      window.addTask = function () {
-        const input = $('taskInput');
-        const v = input.value.trim();
-        if (!v) return;
-        tasks.push({ text: v, done: false });
-        input.value = '';
-        save();
-        toast('Task added');
-      };
-
-      $('taskList').addEventListener('change', e => {
-        if (e.target.matches('input[type=checkbox][data-i]')) {
-          const i = Number(e.target.dataset.i);
-          if (tasks[i]) {
-            tasks[i].done = e.target.checked;
-            save();
-          }
-        }
-      });
-
-      $('taskList').addEventListener('click', e => {
-        const b = e.target.closest('.deleteTask');
-        if (b) {
-          tasks.splice(Number(b.dataset.i), 1);
-          save();
-        }
-      });
-
-      let toastTimer;
-      function toast(s) {
-        const el = $('toast');
-        el.textContent = s;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
-      }
-
-      $('taskInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') window.addTask();
-      });
-      $('pin').addEventListener('keydown', e => {
-        if (e.key === 'Enter') fetchAttendance();
-      });
-      $('clearAttendance').addEventListener('click', () => {
-        $('pin').value = '';
-        $('attendanceResult').classList.remove('show');
-        $('pin
+  let tasks=[];
+  try{const saved=JSON.parse(localStorage.getItem('polyconnect_tasks')||'[]');if(Array.isArray(saved))tasks=saved.filter(x=>x&&typeof x.text==='string')}catch(_){tasks=[]}
+  function save(){try{localStorage.setItem('polyconnect_tasks',JSON.stringify(tasks));render()}catch(_){toast('Could not save tasks in this browser')}}
+  function render(){
+    const list=$('taskList');
+    if(!tasks.length){list.innerHTML='<p class="note">No tasks yet. Add your first study task above.</p>';return}
+    list.innerHTML=tasks.map((t,i)=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' data-i="'+i+'" aria-label="Mark task complete"><span style="flex:1">'+safe(t.text)+'</span><button class="btn secondary deleteTask" data-i="'+i+'" type="button">Delete</button></div>').join('');
+  }
+  window.addTask=function(){const input=$('taskInput'),v=input.value.trim();if(!v)return;tasks.push({text:v,done:false});input.value='';save();toast('Task added')};
+  $('taskList').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox][data-i]')){const i=Number(e.target.dataset.i);if(tasks[i]){tasks[i].done=e.target.checked;save()}}});
+  $('taskList').addEventListener('click',e=>{const b=e.target.closest('.deleteTask');if(b){tasks.splice(Number(b.dataset.i),1);save()}});
+  let toastTimer;
+  function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1600)}
+  $('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')window.addTask()});
+  $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')fetchAttendance()});
+  $('clearAttendance').addEventListener('click',()=>{$('pin').value='';$('attendanceResult').classList.remove('show');$('pin').focus()});
+  render();
+})();
+</script>
+</body>
+</html>
